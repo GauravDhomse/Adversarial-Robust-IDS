@@ -45,3 +45,9 @@ runs/
 # Coverage
 htmlcov/
 .coverage
+
+report file/
+Research papers/
+BTechProjectCSE_Latex_Template_2024-25/
+*.zip
+Report_SVGs_1/
