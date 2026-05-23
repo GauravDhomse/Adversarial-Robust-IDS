@@ -178,19 +178,26 @@ src/integration/ids_pipeline.py (AdversarialRobustIDS)
           v
 +---------+----------+     +-------------------+
 | Tier 2: ML Model   |     |                   |
-| DNN/CNN/LSTM       +---->+ BENIGN            |
-| softmax -> argmax  |     | class=0 or        |
-+---------+----------+     | confidence < 0.5  |
-          |                 +-------------------+
-          | ATTACK DETECTED
+| DNN/CNN/LSTM       +---->+ ATTACK DETECTED   |
+| softmax -> argmax  |     | -> ALERT (Tier 2) |
++---------+----------+     +-------------------+
+          |
+          | BENIGN (class=0 or confidence < 0.5)
+          | (might be adversarial evasion)
           v
 +---------+----------+     +-------------------+
 | Tier 3: Adversarial|     |                   |
-| Feature Squeezing  +---->+ ALERT             |
-| Ensemble Voting    |     | tier=2 or tier=3  |
-| Severity Scoring   |     | + adversarial     |
-+--------------------+     | flag if detected  |
-                           +-------------------+
+| Robust Model       +---->+ EVASION CAUGHT    |
+| Feature Squeezing  |     | -> ALERT (Tier 3) |
+| Ensemble Voting    |     | CRITICAL severity |
++---------+----------+     | + adversarial flag|
+          |                 +-------------------+
+          | ALL TIERS AGREE
+          v
++--------------------+
+| BENIGN             |
+| (confirmed safe)   |
++--------------------+
 ```
 
 ---

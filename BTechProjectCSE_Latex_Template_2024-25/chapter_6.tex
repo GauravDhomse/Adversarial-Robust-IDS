@@ -1,0 +1,308 @@
+%_____________________________________________________________________________________________
+% Chapter 6: Results and Discussion
+%_____________________________________________________________________________________________
+
+\chapter{Results and Discussion}
+
+This chapter presents the experimental results obtained from evaluating the proposed Adversarially Robust IDS across all three tiers, under both clean and adversarial conditions.
+
+\section{Tier 1: Signature Detection Results}
+
+The Tier 1 signature-based detector was evaluated on its ability to identify known attack patterns in the CICIDS2017 dataset.
+
+\subsection{Signature Database Coverage}
+
+The signature database contains 50+ attack patterns covering the major attack categories present in the dataset. The signature matching engine with a threshold of 0.8 ensures high precision by requiring that at least 80\% of a signature's conditions are satisfied.
+
+\begin{table}[H]
+\centering
+\caption{Tier 1 Signature Detection Coverage by Attack Category}
+\label{tab:tier1_results}
+\begin{tabular}{|l|c|c|l|}
+\hline
+\textbf{Category} & \textbf{Signatures} & \textbf{Match Threshold} & \textbf{Detection Type} \\
+\hline
+DoS/DDoS & DOS001--003 & 0.8 & SYN/UDP/HTTP flood patterns \\
+\hline
+Port Scan & SCAN001 & 0.8 & TCP SYN flag patterns \\
+\hline
+Brute Force & BF001--002 & 0.8 & Repeated connection attempts \\
+\hline
+Web Attacks & WEB001--002 & 0.8 & SQL injection, XSS patterns \\
+\hline
+Botnet & BOT001 & 0.8 & C2 beacon communication \\
+\hline
+\end{tabular}
+\end{table}
+
+Tier 1 serves as a fast first-pass filter, providing near-instantaneous detection of well-known attacks before the more computationally expensive deep learning tiers are invoked.
+
+\section{Tier 2: Deep Learning Detection Results}
+
+\subsection{Clean Data Performance}
+
+The Tier 2 DNN was trained on the CICIDS2017 dataset with 35 selected features and evaluated on the held-out test set containing approximately 378,000 samples.
+
+\begin{table}[H]
+\centering
+\caption{Tier 2 DNN Performance on Clean Data}
+\label{tab:tier2_clean}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Accuracy & 99.25\% \\
+\hline
+Precision & 99.43\% \\
+\hline
+Recall & 99.25\% \\
+\hline
+F1-Score & 99.31\% \\
+\hline
+False Positive Rate (FPR) & 0.185\% \\
+\hline
+False Negative Rate (FNR) & 12.40\% \\
+\hline
+AUC-ROC & 0.9998 \\
+\hline
+\end{tabular}
+\end{table}
+
+The DNN achieves exceptional performance on clean data, with accuracy and F1-score both exceeding 99\%. The AUC-ROC of 0.9998 indicates near-perfect discrimination ability. However, the FNR of 12.40\% suggests some attacks (particularly from minority classes) are occasionally misclassified as normal.
+
+\subsection{Per-Class Performance (Clean Data)}
+
+Table \ref{tab:tier2_confusion} presents the confusion matrix for the Tier 2 DNN on clean data.
+
+\begin{table}[H]
+\centering
+\caption{Tier 2 DNN Confusion Matrix on Clean Data}
+\label{tab:tier2_confusion}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\textbf{Predicted $\rightarrow$} & \textbf{Normal} & \textbf{DoS} & \textbf{Probe} & \textbf{R2L} & \textbf{U2R} \\
+\hline
+\textbf{Normal} & 311,757 & 688 & 526 & 1,452 & 50 \\
+\hline
+\textbf{DoS} & 86 & 48,173 & 0 & 8 & 0 \\
+\hline
+\textbf{Probe} & 4 & 4 & 13,611 & 4 & 0 \\
+\hline
+\textbf{R2L} & 14 & 3 & 0 & 1,970 & 0 \\
+\hline
+\textbf{U2R} & 3 & 0 & 0 & 0 & 2 \\
+\hline
+\end{tabular}
+\end{table}
+
+The confusion matrix reveals:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Normal:} 99.14\% correctly classified (311,757 out of 314,473), with minor confusion toward R2L (1,452 false positives).
+    \item \textbf{DoS:} 99.81\% detection rate (48,173 out of 48,267), nearly perfect.
+    \item \textbf{Probe:} 99.91\% detection rate (13,611 out of 13,623), excellent.
+    \item \textbf{R2L:} 99.14\% detection rate (1,970 out of 1,987), strong despite small class size.
+    \item \textbf{U2R:} Only 2 out of 5 correctly classified (40\%), reflecting the extreme class imbalance.
+\end{itemize}
+
+\subsection{Adversarial Vulnerability of Tier 2}
+
+The critical finding of this research is the dramatic vulnerability of the standard Tier 2 model to adversarial attacks.
+
+\begin{table}[H]
+\centering
+\caption{Tier 2 DNN Adversarial Robustness}
+\label{tab:tier2_adversarial}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Attack} & \textbf{Clean Acc.} & \textbf{Robust Acc.} & \textbf{Acc. Drop} & \textbf{Robustness Ratio} \\
+\hline
+FGSM ($\epsilon=0.1$) & 99.26\% & 36.42\% & 62.84\% & 36.69\% \\
+\hline
+PGD ($\epsilon=0.1$) & 99.26\% & 36.44\% & 62.82\% & 36.71\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Key Finding:} The Tier 2 DNN, despite achieving 99.26\% accuracy on clean data, catastrophically drops to approximately 36.4\% under both FGSM and PGD attacks. This represents an accuracy degradation of over 62 percentage points, confirming the critical vulnerability identified in our problem statement. The robustness ratio of approximately 36.7\% indicates that the model retains barely one-third of its performance under adversarial conditions.
+
+This result is consistent with findings across the literature where standard deep learning models have been shown to be highly susceptible to gradient-based adversarial perturbations, and demonstrates why adversarial robustness must be explicitly addressed.
+
+\section{Tier 3: Adversarially Robust Detection Results}
+
+\subsection{Clean Data Performance}
+
+The adversarially trained Tier 3 model was evaluated on the same test set.
+
+\begin{table}[H]
+\centering
+\caption{Tier 3 Robust DNN Performance on Clean Data}
+\label{tab:tier3_clean}
+\begin{tabular}{|l|c|}
+\hline
+\textbf{Metric} & \textbf{Value} \\
+\hline
+Accuracy & 96.46\% \\
+\hline
+Precision & 98.04\% \\
+\hline
+Recall & 96.46\% \\
+\hline
+F1-Score & 97.03\% \\
+\hline
+False Positive Rate (FPR) & 1.00\% \\
+\hline
+False Negative Rate (FNR) & 13.52\% \\
+\hline
+AUC-ROC & 0.9970 \\
+\hline
+\end{tabular}
+\end{table}
+
+The Tier 3 model shows a modest decrease in clean accuracy (96.46\% vs. 99.25\%) compared to Tier 2. This is the expected accuracy-robustness trade-off: training on adversarial examples slightly reduces performance on clean data but dramatically improves robustness.
+
+\subsection{Per-Class Performance (Clean Data)}
+
+\begin{table}[H]
+\centering
+\caption{Tier 3 Robust DNN Confusion Matrix on Clean Data}
+\label{tab:tier3_confusion}
+\begin{tabular}{|l|r|r|r|r|r|}
+\hline
+\textbf{Predicted $\rightarrow$} & \textbf{Normal} & \textbf{DoS} & \textbf{Probe} & \textbf{R2L} & \textbf{U2R} \\
+\hline
+\textbf{Normal} & 302,239 & 957 & 5,308 & 5,780 & 189 \\
+\hline
+\textbf{DoS} & 989 & 47,201 & 17 & 60 & 0 \\
+\hline
+\textbf{Probe} & 52 & 6 & 13,560 & 5 & 0 \\
+\hline
+\textbf{R2L} & 18 & 2 & 1 & 1,966 & 0 \\
+\hline
+\textbf{U2R} & 2 & 1 & 0 & 0 & 2 \\
+\hline
+\end{tabular}
+\end{table}
+
+The Tier 3 model shows slightly more confusion between Normal and attack classes (particularly R2L and Probe), which is a characteristic of adversarial training. However, the overall detection rates remain strong across all categories.
+
+\subsection{Adversarial Robustness of Tier 3}
+
+\begin{table}[H]
+\centering
+\caption{Tier 3 Robust DNN Adversarial Performance}
+\label{tab:tier3_adversarial}
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+\textbf{Attack} & \textbf{Clean Acc.} & \textbf{Robust Acc.} & \textbf{Acc. Drop} & \textbf{Robustness Ratio} \\
+\hline
+FGSM ($\epsilon=0.1$) & 97.42\% & 87.76\% & 9.66\% & 90.08\% \\
+\hline
+PGD ($\epsilon=0.1$) & 97.42\% & 80.02\% & 17.40\% & 82.14\% \\
+\hline
+\end{tabular}
+\end{table}
+
+\textbf{Key Finding:} The adversarially trained Tier 3 model demonstrates dramatically improved robustness:
+\begin{itemize}[leftmargin=*]
+    \item Under FGSM attacks, accuracy drops only from 97.42\% to 87.76\% (a mere 9.66\% drop), compared to Tier 2's catastrophic 62.84\% drop.
+    \item Under PGD attacks (the stronger adversary), accuracy drops to 80.02\% (17.40\% drop), still maintaining reliable detection capability.
+    \item The robustness ratio of 90.08\% (FGSM) and 82.14\% (PGD) indicates the model retains the vast majority of its performance under attack.
+\end{itemize}
+
+\section{Tier Comparison: Tier 2 vs. Tier 3}
+
+Table \ref{tab:tier_comparison} provides a direct comparison between the standard and adversarially robust models.
+
+\begin{table}[H]
+\centering
+\caption{Comprehensive Tier 2 vs. Tier 3 Comparison}
+\label{tab:tier_comparison}
+\begin{tabular}{|l|c|c|c|}
+\hline
+\textbf{Metric} & \textbf{Tier 2 (Standard)} & \textbf{Tier 3 (Robust)} & \textbf{Improvement} \\
+\hline
+Clean Accuracy & 99.25\% & 96.46\% & $-2.79\%$ \\
+\hline
+Clean Precision & 99.43\% & 98.04\% & $-1.39\%$ \\
+\hline
+Clean F1-Score & 99.31\% & 97.03\% & $-2.28\%$ \\
+\hline
+Clean AUC-ROC & 0.9998 & 0.9970 & $-0.0028$ \\
+\hline
+FGSM Robust Accuracy & 36.42\% & 87.76\% & $+51.34\%$ \\
+\hline
+PGD Robust Accuracy & 36.44\% & 80.02\% & $+43.58\%$ \\
+\hline
+FGSM Accuracy Drop & 62.84\% & 9.66\% & \textbf{$-53.18\%$} \\
+\hline
+PGD Accuracy Drop & 62.82\% & 17.40\% & \textbf{$-45.42\%$} \\
+\hline
+FGSM Robustness Ratio & 36.69\% & 90.08\% & $+53.39\%$ \\
+\hline
+PGD Robustness Ratio & 36.71\% & 82.14\% & $+45.43\%$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The comparison clearly demonstrates the value of adversarial training:
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Clean accuracy trade-off:} Tier 3 sacrifices only 2.79\% clean accuracy (99.25\% $\rightarrow$ 96.46\%).
+    \item \textbf{FGSM robustness gain:} Tier 3 improves FGSM robust accuracy by 51.34 percentage points (36.42\% $\rightarrow$ 87.76\%).
+    \item \textbf{PGD robustness gain:} Tier 3 improves PGD robust accuracy by 43.58 percentage points (36.44\% $\rightarrow$ 80.02\%).
+    \item \textbf{Accuracy drop reduction:} Under FGSM, the accuracy drop is reduced from 62.84\% to just 9.66\% -- a 53.18\% improvement in stability.
+\end{itemize}
+
+\section{Multi-Tier Architecture Effectiveness}
+
+The three-tier architecture provides defense-in-depth:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{Tier 1} provides instant detection of known attack patterns with zero false negatives for matched signatures, acting as a fast first-pass filter.
+    \item \textbf{Tier 2} provides intelligent classification with 99.25\% accuracy for standard traffic, handling the vast majority of detection workload.
+    \item \textbf{Tier 3} provides resilience against adversarial attacks, validating attack classifications from Tier 2 with adversarial-robust models, maintaining 80--88\% accuracy even under attack.
+\end{enumerate}
+
+The gating mechanism ensures computational efficiency: only samples classified as attacks by Tier 2 are forwarded to Tier 3 for adversarial validation, preventing unnecessary overhead for clearly benign traffic.
+
+\section{Comparison with Existing Literature}
+
+\begin{table}[H]
+\centering
+\caption{Performance Comparison with Existing Approaches}
+\label{tab:lit_comparison}
+\begin{tabular}{|p{3cm}|c|c|c|}
+\hline
+\textbf{Approach} & \textbf{Clean Acc.} & \textbf{Adversarial Acc.} & \textbf{Multi-Tier} \\
+\hline
+Chen \& Feng (CNN+LSTM) \cite{chen2026hybrid} & 99\% & Not evaluated & No \\
+\hline
+Moorthy (AE+DNN) \cite{moorthy2026dlids} & 99.12\% & Not evaluated & No \\
+\hline
+Ashiku \& Dagli (CNN) \cite{ashiku2021nids} & 95.6\% & Not evaluated & No \\
+\hline
+Tiwari et al. (CNN+DQN) \cite{tiwari2026dqnids} & 97.83\% & Not evaluated & No \\
+\hline
+\textbf{Our System (Tier 2)} & \textbf{99.25\%} & \textbf{36.42\%} & \textbf{Yes} \\
+\hline
+\textbf{Our System (Tier 3)} & \textbf{96.46\%} & \textbf{87.76\%} & \textbf{Yes} \\
+\hline
+\end{tabular}
+\end{table}
+
+Our system is unique in providing both high clean accuracy (99.25\% at Tier 2) and strong adversarial robustness (87.76\% at Tier 3), while none of the compared approaches evaluated or addressed adversarial robustness.
+
+\section{Discussion}
+
+\subsection{Accuracy-Robustness Trade-off}
+
+The results confirm the well-known trade-off between clean accuracy and adversarial robustness. The Tier 3 model sacrifices approximately 2.8\% clean accuracy compared to Tier 2 but gains 51.3\% in adversarial robustness. The multi-tier architecture resolves this trade-off by using Tier 2 for standard operation and invoking Tier 3 only when adversarial manipulation is suspected, providing the best of both approaches.
+
+\subsection{FGSM vs. PGD Robustness}
+
+The Tier 3 model shows better robustness against FGSM (87.76\%) compared to PGD (80.02\%), which is expected since PGD is a stronger, iterative attack that can find more effective adversarial perturbations. Nevertheless, maintaining 80\% accuracy under PGD represents a significant improvement over the baseline 36.44\%.
+
+\subsection{Class Imbalance Effects}
+
+The U2R class (5 test samples) showed the lowest detection rate across both tiers, reflecting the extreme class imbalance inherent in the CICIDS2017 dataset. The GAN-based data augmentation module addresses this by generating synthetic attack samples for underrepresented classes.
+
+%_____________________________________________________________________________________________

@@ -1,0 +1,191 @@
+{
+  "Tier2-DNN_clean": {
+    "accuracy": 0.9924885358988251,
+    "precision": 0.9943092106577363,
+    "recall": 0.9924885358988251,
+    "f1_score": 0.9930727777707239,
+    "confusion_matrix": [
+      [
+        311757,
+        688,
+        526,
+        1452,
+        50
+      ],
+      [
+        86,
+        48173,
+        0,
+        8,
+        0
+      ],
+      [
+        4,
+        4,
+        13611,
+        4,
+        0
+      ],
+      [
+        14,
+        3,
+        0,
+        1970,
+        0
+      ],
+      [
+        3,
+        0,
+        0,
+        0,
+        2
+      ]
+    ],
+    "fpr": 0.001848915976498243,
+    "fnr": 0.12400412931877643,
+    "auc_roc": 0.999836493290052
+  },
+  "tier2_per_class_clean": {
+    "Normal": {
+      "class_id": 0,
+      "precision": 0.9996569017263935,
+      "recall": 0.9913633284892502,
+      "f1_score": 0.9954928417130076,
+      "support": 314473,
+      "accuracy": 0.9913633284892502,
+      "fpr": 0.0016749632134247518
+    },
+    "DoS": {
+      "class_id": 1,
+      "precision": 0.985778014242449,
+      "recall": 0.9980524996374335,
+      "f1_score": 0.9918772841921037,
+      "support": 48267,
+      "accuracy": 0.9980524996374335,
+      "fpr": 0.002105499139623373
+    },
+    "Probe": {
+      "class_id": 2,
+      "precision": 0.9627926717125274,
+      "recall": 0.999119136754019,
+      "f1_score": 0.9806195965417868,
+      "support": 13623,
+      "accuracy": 0.999119136754019,
+      "fpr": 0.0014421547876248863
+    },
+    "R2L": {
+      "class_id": 3,
+      "precision": 0.5736750145602796,
+      "recall": 0.9914443885254152,
+      "f1_score": 0.7268031728463383,
+      "support": 1987,
+      "accuracy": 0.9914443885254152,
+      "fpr": 0.003889809973217702
+    },
+    "U2R": {
+      "class_id": 4,
+      "precision": 0.038461538461538464,
+      "recall": 0.4,
+      "f1_score": 0.07017543859649122,
+      "support": 5,
+      "accuracy": 0.4,
+      "fpr": 0.0001321527686005022
+    }
+  },
+  "Tier2-DNN_robust_fgsm": {
+    "clean_accuracy": 0.9926,
+    "robust_accuracy": 0.3642,
+    "accuracy_drop": 0.6284000000000001,
+    "robustness_ratio": 0.3669151722748338
+  },
+  "tier2_per_class_robust_fgsm": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9890170236133993,
+      "robust_accuracy": 1.0,
+      "accuracy_drop": -0.010982976386600729,
+      "robustness_ratio": 1.011104941699056,
+      "support": 1821
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.9982316534040672,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9982316534040672,
+      "robustness_ratio": 0.0,
+      "support": 1131
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.9971181556195965,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9971181556195965,
+      "robustness_ratio": 0.0,
+      "support": 1041
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.9910179640718563,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9910179640718563,
+      "robustness_ratio": 0.0,
+      "support": 1002
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.4,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.4,
+      "robustness_ratio": 0.0,
+      "support": 5
+    }
+  },
+  "Tier2-DNN_robust_pgd": {
+    "clean_accuracy": 0.9926,
+    "robust_accuracy": 0.3642,
+    "accuracy_drop": 0.6284000000000001,
+    "robustness_ratio": 0.3669151722748338
+  },
+  "tier2_per_class_robust_pgd": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9890170236133993,
+      "robust_accuracy": 1.0,
+      "accuracy_drop": -0.010982976386600729,
+      "robustness_ratio": 1.011104941699056,
+      "support": 1821
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.9982316534040672,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9982316534040672,
+      "robustness_ratio": 0.0,
+      "support": 1131
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.9971181556195965,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9971181556195965,
+      "robustness_ratio": 0.0,
+      "support": 1041
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.9910179640718563,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9910179640718563,
+      "robustness_ratio": 0.0,
+      "support": 1002
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.4,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.4,
+      "robustness_ratio": 0.0,
+      "support": 5
+    }
+  }
+}

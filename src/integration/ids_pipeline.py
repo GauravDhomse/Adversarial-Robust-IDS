@@ -16,8 +16,9 @@ class AdversarialRobustIDS:
 
     Flow:
     1. Traffic -> Tier 1 (signature match?) -> YES: Alert | NO: Continue
-    2. Traffic -> Tier 2 (ML detects anomaly?) -> NO: Benign | YES: Continue
-    3. Traffic -> Tier 3 (adversarial check?) -> Alert with adversarial flag
+    2. Traffic -> Tier 2 (ML detects attack?) -> YES: Alert (Tier 2) | NO: Continue
+    3. Traffic -> Tier 3 (adversarial evasion check on Tier-2-benign samples)
+       -> Attack detected: Alert (adversarial evasion caught) | NO: Benign
     """
 
     def __init__(self, config):
@@ -143,41 +144,46 @@ class AdversarialRobustIDS:
 
             tier2_result = self.tier2.detect(features)
 
-            if not tier2_result['is_attack']:
-                self.stats['benign'] += 1
-                return {
-                    'status': 'BENIGN',
-                    'tier': 2,
-                    'confidence': tier2_result['confidence'],
-                    'total_time_ms': (time.time() - start_time) * 1000
-                }
+            if tier2_result['is_attack']:
+                # Tier 2 detected an attack — alert directly
+                self.stats['tier2'] += 1
+                return self.alert_manager.create_alert(
+                    tier=2,
+                    attack_type=tier2_result['attack_type'],
+                    severity='HIGH' if tier2_result['confidence'] > 0.9 else 'MEDIUM',
+                    confidence=tier2_result['confidence'],
+                    is_adversarial=False,
+                    total_time_ms=(time.time() - start_time) * 1000
+                )
 
-            # === TIER 3: Adversarial Robustness Check ===
+            # === TIER 3: Adversarial Evasion Check ===
+            # Tier 2 says benign — but it might be an adversarial evasion attack
+            # that fooled Tier 2. Use the adversarially-trained Tier 3 model
+            # to catch what Tier 2 missed.
             if self.tier3 is not None:
                 tier3_result = self.tier3.detect_and_classify(features)
 
-                if tier3_result['is_adversarial']:
+                if tier3_result['is_adversarial'] or tier3_result.get('predicted_class', 0) != 0:
+                    # Tier 3 detected an adversarial evasion or reclassified as attack
                     self.stats['tier3'] += 1
                     return self.alert_manager.create_alert(
                         tier=3,
-                        attack_type=tier2_result['attack_type'],
-                        severity='CRITICAL',
+                        attack_type=tier3_result.get('attack_type', 'Adversarial Evasion'),
+                        severity='CRITICAL' if tier3_result['is_adversarial'] else 'HIGH',
                         confidence=tier3_result['confidence'],
-                        is_adversarial=True,
-                        adversarial_score=tier3_result['adversarial_score'],
+                        is_adversarial=tier3_result['is_adversarial'],
+                        adversarial_score=tier3_result.get('adversarial_score', 0),
                         total_time_ms=(time.time() - start_time) * 1000
                     )
 
-            # Normal ML detection (not adversarial)
-            self.stats['tier2'] += 1
-            return self.alert_manager.create_alert(
-                tier=2,
-                attack_type=tier2_result['attack_type'],
-                severity='HIGH' if tier2_result['confidence'] > 0.9 else 'MEDIUM',
-                confidence=tier2_result['confidence'],
-                is_adversarial=False,
-                total_time_ms=(time.time() - start_time) * 1000
-            )
+            # All tiers agree: benign
+            self.stats['benign'] += 1
+            return {
+                'status': 'BENIGN',
+                'tier': 3 if self.tier3 is not None else 2,
+                'confidence': tier2_result['confidence'],
+                'total_time_ms': (time.time() - start_time) * 1000
+            }
 
         # No ML tier available
         self.stats['benign'] += 1

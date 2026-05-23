@@ -1,0 +1,60 @@
+\begin{thebibliography}{1}
+
+\bibitem{ashiku2021nids}
+Lirim Ashiku and Cihan Dagli.
+\newblock Network intrusion detection system using deep learning.
+\newblock {\em Procedia Computer Science}, 185:239--247, 2021.
+
+\bibitem{azeez2024cnnrnn}
+Nureni~Ayofe Azeez, Igbinoba~Iyobosa Osamagbe, and Isiekwene~Chioma Chinyere.
+\newblock Performance evaluation of convolutional neural networks ({CNN}s) and
+  recurrent neural networks ({RNN}s) for intrusion detection.
+\newblock {\em Covenant Journal of Informatics \& Communication Technology},
+  12(1), 2024.
+
+\bibitem{chen2026hybrid}
+Suha Chen and Xu~Feng.
+\newblock A novel intrusion detection framework using hybrid deep learning to
+  detect {IIoT} cloud environments attacks.
+\newblock {\em Scientific Reports}, 16(11666), 2026.
+
+\bibitem{diana2025overview}
+Lorenzo Diana, Pierpaolo Dini, and Davide Paolini.
+\newblock Overview on intrusion detection systems for computers networking
+  security.
+\newblock {\em Computers}, 14(87), 2025.
+
+\bibitem{mohammad2024augmentation}
+Rasheed Mohammad, Faisal Saeed, Abdulwahab~Ali Almazroi, Faisal~S. Alsubaei,
+  and Abdulaleem~Ali Almazroi.
+\newblock Enhancing intrusion detection systems using a deep learning and data
+  augmentation approach.
+\newblock {\em Systems}, 12(3):79, 2024.
+
+\bibitem{mohammed2021nslkdd}
+Bilal Mohammed and Ekhlas~K. Gbashi.
+\newblock Intrusion detection system for {NSL-KDD} dataset based on deep
+  learning and recursive feature elimination.
+\newblock {\em Engineering and Technology Journal}, 39(7):1069--1079, 2021.
+
+\bibitem{moorthy2026dlids}
+N.~Moorthy.
+\newblock Deep learning-based intrusion detection system for cloud
+  infrastructure security.
+\newblock {\em Artificial Intelligence and Emerging Technologies}, 3(1), 2026.
+
+\bibitem{shetty2026explainable}
+Ashwitha~C. Shetty.
+\newblock Explainable network intrusion detection using random forest and
+  {SHAP} on the {CICIDS2017} dataset.
+\newblock {\em International Journal for Research in Applied Science \&
+  Engineering Technology}, 14(1), 2026.
+
+\bibitem{tiwari2026dqnids}
+Shreyash Tiwari, Nathaniel~D. Bastian, and Gokhan Kul.
+\newblock {DQN-IDS}: A deep reinforcement learning approach for open
+  set-enabled intrusion detection.
+\newblock In {\em Workshop on Security and Privacy in Standardized IoT
+  (SDIoTSec), NDSS Symposium}, San Diego, CA, USA, 2026.
+
+\end{thebibliography}

@@ -1,0 +1,79 @@
+%_____________________________________________________________________________________________
+% Chapter 3: Research Gaps and Problem Statement
+%_____________________________________________________________________________________________
+
+\chapter{Research Gaps and Problem Statement}
+
+\section{Identified Research Gaps}
+
+Based on the comprehensive literature review presented in Chapter 2, the following critical research gaps have been identified in the field of deep learning-based intrusion detection systems:
+
+\subsection{Gap 1: Adversarial Vulnerability of Deep Learning IDS}
+
+The most significant gap in current IDS research is the lack of adversarial robustness. While multiple studies \cite{chen2026hybrid, moorthy2026dlids, ashiku2021nids} have demonstrated accuracy exceeding 95\% on clean benchmark data, very few have evaluated their systems under adversarial conditions. Moorthy \cite{moorthy2026dlids} explicitly identified adversarial susceptibility as a key limitation but did not implement defenses. Our preliminary experiments confirm this vulnerability: a DNN achieving 99.25\% accuracy on clean CICIDS2017 data catastrophically drops to 36.42\% under FGSM attacks -- a degradation of over 62 percentage points. This represents a fundamental security flaw, as sophisticated attackers can deliberately craft adversarial network traffic to evade detection.
+
+\subsection{Gap 2: Single-Layer Detection Architectures}
+
+Most existing approaches \cite{ashiku2021nids, azeez2024cnnrnn, mohammed2021nslkdd} rely on a single detection mechanism (either signature-based or ML-based). While hybrid architectures combining CNN and LSTM have been explored \cite{chen2026hybrid}, no existing work integrates signature-based detection with deep learning classification and adversarial defense into a unified multi-tier pipeline. A single point of failure in detection leaves the system vulnerable when that particular mechanism is circumvented.
+
+\subsection{Gap 3: Class Imbalance in Attack Detection}
+
+Multiple studies \cite{ashiku2021nids, mohammad2024augmentation, mohammed2021nslkdd} report significantly lower detection rates for underrepresented attack classes (R2L, U2R, Worms, Shellcode). Mohammad et al. \cite{mohammad2024augmentation} showed that while data augmentation improved minority class detection, it decreased overall accuracy from 98\% to 85\%. There is a need for more sophisticated data generation techniques -- such as GANs -- that can produce realistic synthetic attack samples without degrading overall system performance.
+
+\subsection{Gap 4: Lack of Integrated Defense-in-Depth}
+
+Diana et al. \cite{diana2025overview} identified the need for multi-layered security approaches in their comprehensive survey, noting that no single detection method is sufficient against all threat types. Signature-based methods excel at known threats but miss zero-day attacks; anomaly-based methods detect novel threats but produce false positives; and deep learning methods achieve high accuracy but are vulnerable to adversarial manipulation. An integrated system that leverages the strengths of each approach while compensating for their individual weaknesses is needed.
+
+\subsection{Gap 5: Limited Practical Deployment Considerations}
+
+While research has focused on achieving higher accuracy metrics, practical aspects such as real-time visualization, interactive analysis, and operational monitoring dashboards are largely ignored. Shetty \cite{shetty2026explainable} addressed interpretability through SHAP but did not provide interactive deployment tools. Security analysts need practical interfaces for monitoring, analyzing, and responding to detected threats.
+
+\section{Research Gap Summary}
+
+Table \ref{tab:research_gaps} provides a consolidated view of the identified research gaps and how our proposed work addresses each one.
+
+\begin{table}[H]
+\centering
+\caption{Research Gaps and Proposed Solutions}
+\label{tab:research_gaps}
+\begin{tabular}{|p{0.5cm}|p{4cm}|p{4cm}|p{3.5cm}|}
+\hline
+\textbf{No.} & \textbf{Research Gap} & \textbf{Impact} & \textbf{Our Solution} \\
+\hline
+1 & Adversarial vulnerability of DL-IDS & 62\% accuracy drop under attack & Adversarial training (FGSM + PGD) \\
+\hline
+2 & Single-layer detection & Single point of failure & Three-tier architecture \\
+\hline
+3 & Class imbalance & Low minority class detection & WGAN-GP data augmentation \\
+\hline
+4 & No defense-in-depth & Incomplete coverage & Signature + ML + Adversarial tiers \\
+\hline
+5 & Limited deployment tools & Poor operationalization & Streamlit dashboard \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Problem Statement}
+
+\textit{Existing deep learning-based intrusion detection systems, despite achieving high accuracy on clean benchmark datasets (exceeding 99\%), are critically vulnerable to adversarial attacks, with accuracy degrading by over 60\% under standard adversarial perturbations such as FGSM and PGD. Furthermore, current approaches predominantly employ single-layer detection architectures that provide no fallback mechanisms, suffer from class imbalance in underrepresented attack categories, and lack practical deployment interfaces for security operations.}
+
+\textit{There is a need to design, implement, and evaluate a multi-tier, adversarially robust intrusion detection system that:}
+\begin{enumerate}[leftmargin=*]
+    \item \textit{Integrates complementary detection strategies (signature-based, deep learning-based, and adversarially robust) in a defense-in-depth architecture.}
+    \item \textit{Maintains detection performance above 80\% even under strong adversarial attacks (FGSM, PGD).}
+    \item \textit{Addresses class imbalance through GAN-based synthetic data generation.}
+    \item \textit{Provides practical deployment tools for security monitoring and analysis.}
+\end{enumerate}
+
+\section{Research Questions}
+
+This project seeks to answer the following research questions:
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{RQ1:} How significantly do adversarial attacks (FGSM, PGD) degrade the performance of standard deep learning-based IDS on the CICIDS2017 dataset?
+    \item \textbf{RQ2:} Can adversarial training with mixed clean and adversarial samples improve model robustness without significantly sacrificing clean accuracy?
+    \item \textbf{RQ3:} Does a multi-tier architecture (signature + ML + adversarial defense) provide better overall detection coverage than any single-tier approach?
+    \item \textbf{RQ4:} Can WGAN-GP effectively generate realistic synthetic attack samples to augment underrepresented attack categories?
+\end{enumerate}
+
+%_____________________________________________________________________________________________

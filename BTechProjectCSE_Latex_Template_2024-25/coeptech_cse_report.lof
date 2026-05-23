@@ -1,0 +1,16 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {4.1}{\ignorespaces High-Level System Architecture of the Adversarially Robust IDS}}{19}{figure.caption.10}%
+\contentsline {figure}{\numberline {4.2}{\ignorespaces Data Preprocessing Pipeline}}{20}{figure.caption.11}%
+\contentsline {figure}{\numberline {4.3}{\ignorespaces Dataset Split Strategy: 70\% Training, 15\% Validation, 15\% Test}}{22}{figure.caption.12}%
+\contentsline {figure}{\numberline {4.4}{\ignorespaces Tier 2 ML Model Architectures: DNN, CNN, and LSTM}}{24}{figure.caption.13}%
+\contentsline {figure}{\numberline {4.5}{\ignorespaces Tier 3 Adversarial Defense Architecture}}{26}{figure.caption.14}%
+\contentsline {figure}{\numberline {4.6}{\ignorespaces Adversarial Attack Generation Pipeline}}{28}{figure.caption.15}%
+\contentsline {figure}{\numberline {4.7}{\ignorespaces Three-Tier Detection Pipeline Flow}}{30}{figure.caption.16}%
+\addvspace {10\p@ }
+\contentsline {figure}{\numberline {5.1}{\ignorespaces Evaluation Framework}}{38}{figure.caption.25}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\addvspace {10\p@ }

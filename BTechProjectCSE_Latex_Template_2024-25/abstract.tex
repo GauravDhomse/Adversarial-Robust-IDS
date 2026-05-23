@@ -1,0 +1,21 @@
+%_____________________________________________________________________________________________
+% Abstract
+%_____________________________________________________________________________________________
+\newpage
+
+On this page, you are supposed to add the scanned copy of plagiarism percentage page signed by your Project Guide.
+
+\newpage
+\begin{center}
+\Large \textbf{Abstract}
+\end{center}
+
+Network Intrusion Detection Systems (NIDS) are critical components of modern cybersecurity infrastructure, responsible for identifying malicious activities in network traffic. While deep learning-based IDS have achieved remarkable accuracy on benchmark datasets, recent research has demonstrated their severe vulnerability to adversarial attacks -- carefully crafted perturbations that cause misclassification while remaining imperceptible. This project presents an Adversarially Robust Intrusion Detection System that employs a novel multi-tier architecture to address this fundamental limitation.
+
+The proposed system integrates three complementary detection tiers: (1) a signature-based detection tier with a database of 50+ known attack patterns for rapid rule-based matching, (2) a deep learning-based tier employing DNN, CNN, and LSTM architectures for intelligent traffic classification across five attack categories, and (3) an adversarial defense tier featuring adversarially trained models using FGSM and PGD-based adversarial training, input transformation techniques, and ensemble voting mechanisms. Additionally, a Wasserstein GAN with Gradient Penalty (WGAN-GP) module generates synthetic attack samples for data augmentation, addressing the class imbalance problem prevalent in network traffic datasets.
+
+The system is evaluated on the CICIDS2017 dataset with over 2.8 million network flow records. The Tier 2 DNN achieves 99.25\% accuracy on clean data but drops drastically to 36.42\% under FGSM attacks. In contrast, the adversarially trained Tier 3 model maintains 87.76\% accuracy under FGSM attacks and 80.02\% under PGD attacks, demonstrating a robustness ratio of 90.08\% and 82.14\% respectively. The multi-tier architecture provides defense-in-depth, where each tier compensates for the limitations of others, resulting in a comprehensive and resilient intrusion detection solution. An interactive Streamlit-based dashboard provides real-time monitoring, batch analysis, and attack simulation capabilities for practical deployment.
+
+\textbf{Keywords:} Intrusion Detection System, Adversarial Robustness, Deep Learning, Generative Adversarial Network, Multi-Tier Architecture, CICIDS2017, FGSM, PGD, Adversarial Training, Network Security.
+
+%_____________________________________________________________________________________________

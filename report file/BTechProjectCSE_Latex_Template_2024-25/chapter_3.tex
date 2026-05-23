@@ -1,0 +1,68 @@
+%_____________________________________________________________________________________________
+% Chapter 3: Research Gaps and Problem Statement
+%_____________________________________________________________________________________________
+
+\chapter{Research Gaps and Problem Statement}
+
+\section{Identified Research Gaps}
+
+Based on the literature review in Chapter 2, the following critical research gaps have been identified:
+
+\subsection{Gap 1: Adversarial Vulnerability of Deep Learning IDS}
+
+While multiple studies \cite{chen2026hybrid, moorthy2026dlids, ashiku2021nids} demonstrated accuracy exceeding 95\% on clean data, very few evaluated systems under adversarial conditions. Our experiments confirm this: a DNN achieving 99.25\% on clean CICIDS2017 data drops to 36.42\% under FGSM attacks -- a degradation of over 62 percentage points.
+
+\subsection{Gap 2: Single-Layer Detection Architectures}
+
+Most approaches \cite{ashiku2021nids, azeez2024cnnrnn, mohammed2021nslkdd} rely on a single detection mechanism. No existing work integrates signature-based detection with deep learning classification and adversarial defense into a unified multi-tier pipeline, leaving systems vulnerable to single points of failure.
+
+\subsection{Gap 3: Lack of Integrated Defense-in-Depth}
+
+Diana et al. \cite{diana2025overview} identified the need for multi-layered security, noting that no single method is sufficient against all threats. An integrated system leveraging the strengths of signature-based, anomaly-based, and deep learning methods while compensating for their individual weaknesses is needed.
+
+\subsection{Gap 4: Limited Practical Deployment Considerations}
+
+Practical aspects such as real-time visualization, interactive analysis, and operational dashboards are largely ignored in research. Security analysts need practical interfaces for monitoring and responding to threats.
+
+\section{Research Gap Summary}
+
+\begin{table}[H]
+\centering
+\caption{Research Gaps and Proposed Solutions}
+\label{tab:research_gaps}
+\begin{tabular}{|p{0.5cm}|p{4cm}|p{4cm}|p{3.5cm}|}
+\hline
+\textbf{No.} & \textbf{Research Gap} & \textbf{Impact} & \textbf{Our Solution} \\
+\hline
+1 & Adversarial vulnerability of DL-IDS & 62\% accuracy drop under attack & Adversarial training (FGSM + PGD) \\
+\hline
+2 & Single-layer detection & Single point of failure & Three-tier architecture \\
+\hline
+3 & No defense-in-depth & Incomplete coverage & Signature + ML + Adversarial tiers \\
+\hline
+4 & Limited deployment tools & Poor operationalization & Streamlit dashboard \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Problem Statement}
+
+\textit{Existing deep learning-based IDS achieve high accuracy on clean data but are vulnerable to adversarial attacks and rely on single-layer architectures lacking practical deployment mechanisms.}
+
+\textit{This work aims to design a multi-tier, adversarially robust IDS that:}
+\begin{enumerate}[leftmargin=*]
+    \item \textit{Combines multiple detection strategies in a layered architecture.}
+    \item \textit{Maintains reliable performance under adversarial attacks.}
+    \item \textit{Handles class imbalance using synthetic data generation.}
+    \item \textit{Supports practical deployment for real-world usage.}
+\end{enumerate}
+
+\section{Research Questions}
+
+\begin{enumerate}[leftmargin=*]
+    \item \textbf{RQ1:} How significantly do adversarial attacks (FGSM, PGD) degrade standard deep learning-based IDS performance on CICIDS2017?
+    \item \textbf{RQ2:} Can adversarial training improve model robustness without significantly sacrificing clean accuracy?
+    \item \textbf{RQ3:} Does a multi-tier architecture provide better overall detection coverage than any single-tier approach?
+\end{enumerate}
+
+%_____________________________________________________________________________________________

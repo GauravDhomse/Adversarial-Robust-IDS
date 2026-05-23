@@ -1,0 +1,27 @@
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {2.1}{\ignorespaces Summary of Reviewed Literature}}{7}{table.caption.8}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {3.1}{\ignorespaces Research Gaps and Proposed Solutions}}{9}{table.caption.9}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {5.1}{\ignorespaces Attack Category Mapping}}{21}{table.caption.17}%
+\contentsline {table}{\numberline {5.2}{\ignorespaces Dataset Split Configuration}}{22}{table.caption.18}%
+\contentsline {table}{\numberline {5.3}{\ignorespaces Hardware Specifications}}{22}{table.caption.19}%
+\contentsline {table}{\numberline {5.4}{\ignorespaces Software Dependencies}}{23}{table.caption.20}%
+\contentsline {table}{\numberline {5.5}{\ignorespaces Tier 2 Training Configuration}}{23}{table.caption.21}%
+\contentsline {table}{\numberline {5.6}{\ignorespaces Tier 3 Adversarial Training Configuration}}{23}{table.caption.22}%
+\addvspace {10\p@ }
+\contentsline {table}{\numberline {6.1}{\ignorespaces Config~1 (Tier~1 Only) --- Overall Clean Performance}}{26}{table.caption.24}%
+\contentsline {table}{\numberline {6.2}{\ignorespaces Config~1 (Tier~1 Only) --- Per-Class Clean Performance}}{27}{table.caption.25}%
+\contentsline {table}{\numberline {6.3}{\ignorespaces Config~1 (Tier~1 Only) --- Adversarial Robustness}}{27}{table.caption.26}%
+\contentsline {table}{\numberline {6.4}{\ignorespaces Config~2 (Tier~1 + Tier~2) --- Overall Clean Performance}}{27}{table.caption.27}%
+\contentsline {table}{\numberline {6.5}{\ignorespaces Config~2 (Tier~1 + Tier~2) --- Per-Class Clean Performance}}{28}{table.caption.28}%
+\contentsline {table}{\numberline {6.6}{\ignorespaces Config~2 (Tier~1 + Tier~2) --- Adversarial Robustness}}{28}{table.caption.29}%
+\contentsline {table}{\numberline {6.7}{\ignorespaces Config~3 (Full Pipeline) --- Overall Clean Performance}}{29}{table.caption.30}%
+\contentsline {table}{\numberline {6.8}{\ignorespaces Config~3 (Full Pipeline) --- Per-Class Clean Performance}}{29}{table.caption.31}%
+\contentsline {table}{\numberline {6.9}{\ignorespaces Config~3 (Full Pipeline) --- Confusion Matrix (Clean Data)}}{30}{table.caption.32}%
+\contentsline {table}{\numberline {6.10}{\ignorespaces Config~3 (Full Pipeline) --- Adversarial Robustness}}{30}{table.caption.33}%
+\contentsline {table}{\numberline {6.11}{\ignorespaces Cross-Configuration Performance Summary}}{31}{table.caption.34}%
+\addvspace {10\p@ }
+\addvspace {10\p@ }

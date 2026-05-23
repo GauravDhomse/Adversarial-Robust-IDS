@@ -1,0 +1,19 @@
+sagalya tier ch evaluation separate 
+
+
+tier 1 
+tier 1 + 2
+tier sagal 
+matrix ==== clean accuracy and robust accuracy for each tier 
+
+confusion matrix for 4 attacks for each tier 
+
+per attack evaluation accuracy for probe , syn flood 
+
+if input is detected as normal then only it should go for the tier three evaluation .
+
+
+option for dataset selection 
+
+
+ 

@@ -1,0 +1,70 @@
+{
+  "comparison_tier1_tier2": {
+    "tier1": {
+      "type": "Signature-Based",
+      "total_signatures": 32,
+      "categories_covered": [
+        "dos_attacks",
+        "port_scan",
+        "brute_force",
+        "web_attacks",
+        "botnet",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "tier2": {
+      "type": "ML-DNN (Keras)",
+      "clean_accuracy": 0.9924885358988251,
+      "clean_f1": 0.9930727777707239,
+      "clean_precision": 0.9943092106577363,
+      "clean_recall": 0.9924885358988251,
+      "fgsm_robust_accuracy": 0.3642,
+      "pgd_robust_accuracy": 0.3642,
+      "fgsm_accuracy_drop": 0.6284000000000001,
+      "pgd_accuracy_drop": 0.6284000000000001
+    }
+  },
+  "comparison_all_tiers": {
+    "tier1": {
+      "type": "Signature-Based",
+      "total_signatures": 32,
+      "categories_covered": [
+        "dos_attacks",
+        "port_scan",
+        "brute_force",
+        "web_attacks",
+        "botnet",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "tier2": {
+      "type": "ML-DNN (Keras)",
+      "clean_accuracy": 0.9924885358988251,
+      "clean_f1": 0.9930727777707239,
+      "clean_precision": 0.9943092106577363,
+      "clean_recall": 0.9924885358988251,
+      "fgsm_robust_accuracy": 0.3642,
+      "pgd_robust_accuracy": 0.3642,
+      "fgsm_accuracy_drop": 0.6284000000000001,
+      "pgd_accuracy_drop": 0.6284000000000001
+    },
+    "tier3": {
+      "type": "Adversarially-Trained DNN (PyTorch)",
+      "clean_accuracy": 0.9678096862735038,
+      "clean_f1": 0.9833270553463548,
+      "clean_precision": 0.9994055311583749,
+      "clean_recall": 0.9678096862735038,
+      "fgsm_robust_accuracy": 0.8645374449339207,
+      "pgd_robust_accuracy": 0.788546255506608,
+      "fgsm_accuracy_drop": 0.09361233480176212,
+      "pgd_accuracy_drop": 0.16960352422907488,
+      "note": "Evaluated only on Tier-2-classified-benign samples (adversarial evasion check)"
+    }
+  }
+}

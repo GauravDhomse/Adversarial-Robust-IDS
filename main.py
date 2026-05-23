@@ -91,22 +91,22 @@ def demo(config):
     perturbation = (x_adv - x_sample).abs().mean().item()
     logger.info(f"FGSM avg perturbation: {perturbation:.4f}")
 
-    # 6. Test GAN
-    logger.info("Testing GAN (5 epochs)...")
-    from src.gan_generator.gan_model import WGANGP
-
-    attack_data = data['X_train'][data['y_train'] != 0][:200]
-    if len(attack_data) > 10:
-        gan = WGANGP(config, data['n_features'])
-        gan_config = config.copy()
-        gan_config['gan'] = config['gan'].copy()
-        gan_config['gan']['epochs'] = 5
-        gan_config['gan']['save_interval'] = 100
-        gan.config = gan_config
-        gan.trainer.config = gan_config
-        gen_losses, disc_losses = gan.trainer.train(attack_data, epochs=5, batch_size=min(32, len(attack_data)))
-        samples = gan.generate(10)
-        logger.info(f"GAN generated {samples.shape[0]} samples with shape {samples.shape[1]}")
+    # # 6. Test GAN
+    # logger.info("Testing GAN (5 epochs)...")
+    # from src.gan_generator.gan_model import WGANGP
+    #
+    # attack_data = data['X_train'][data['y_train'] != 0][:200]
+    # if len(attack_data) > 10:
+    #     gan = WGANGP(config, data['n_features'])
+    #     gan_config = config.copy()
+    #     gan_config['gan'] = config['gan'].copy()
+    #     gan_config['gan']['epochs'] = 5
+    #     gan_config['gan']['save_interval'] = 100
+    #     gan.config = gan_config
+    #     gan.trainer.config = gan_config
+    #     gen_losses, disc_losses = gan.trainer.train(attack_data, epochs=5, batch_size=min(32, len(attack_data)))
+    #     samples = gan.generate(10)
+    #     logger.info(f"GAN generated {samples.shape[0]} samples with shape {samples.shape[1]}")
 
     # Summary
     print("\n" + "="*60)
@@ -118,11 +118,11 @@ def demo(config):
     print(f"  DNN Val Accuracy: {val_acc:.4f}")
     print(f"  Tier 1 Signature Detection: Working")
     print(f"  FGSM Attack: Working (avg perturbation: {perturbation:.4f})")
-    print(f"  GAN Generator: Working")
+    # print(f"  GAN Generator: Working")
     print("="*60)
 
 
-def train(config):
+def train(config, dataset_override=None):
     """Train all models."""
     logger = setup_logger('IDS-Train')
     logger.info("Starting full training pipeline...")
@@ -130,6 +130,11 @@ def train(config):
     from src.preprocessing.data_loader import DataLoader
     from src.preprocessing.preprocessor import DataPreprocessor
     from src.tier2_ml_detection.train import Tier2Trainer
+
+    # Apply dataset override if specified via --dataset
+    if dataset_override:
+        config['dataset']['primary'] = dataset_override
+        logger.info(f"Dataset overridden to: {dataset_override}")
 
     # 1. Load and preprocess data
     loader = DataLoader()
@@ -150,15 +155,15 @@ def train(config):
     trainer = Tier2Trainer(config)
     results, best_type = trainer.train_all_models(data)
 
-    # 3. Train GAN
-    logger.info("Training GAN...")
-    from src.gan_generator.gan_model import WGANGP
-
-    attack_data = data['X_train'][data['y_train'] != 0]
-    gan = WGANGP(config, data['n_features'])
-    gan_result = gan.train(attack_data)
-    gan.save(resolve_path('models/gan'))
-    logger.info(f"GAN training complete: {gan_result['epochs']} epochs")
+    # # 3. Train GAN
+    # logger.info("Training GAN...")
+    # from src.gan_generator.gan_model import WGANGP
+    #
+    # attack_data = data['X_train'][data['y_train'] != 0]
+    # gan = WGANGP(config, data['n_features'])
+    # gan_result = gan.train(attack_data)
+    # gan.save(resolve_path('models/gan'))
+    # logger.info(f"GAN training complete: {gan_result['epochs']} epochs")
 
     # 4. Adversarial Training (Tier 3)
     logger.info("Running adversarial training...")
@@ -190,8 +195,19 @@ def train(config):
     print("="*60)
 
 
-def evaluate(config):
-    """Run full evaluation."""
+def evaluate(config, dataset_override=None):
+    """
+    Run full evaluation for Tier 1, Tier 2, and Tier 3.
+
+    Evaluates:
+      - Tier 1 (Signature rules) — coverage stats
+      - Tier 2 (Keras DNN)  on clean + FGSM + PGD adversarial data
+      - Tier 3 (PyTorch robust DNN) on attack-gated samples + adversarial data
+      - Per-attack breakdowns (DoS, Probe, R2L, U2R)
+      - Tier comparisons (Tier 1+2 and Tier 1+2+3)
+
+    Results saved to evaluation_results/ (separate files per tier + combined)
+    """
     logger = setup_logger('IDS-Eval')
     logger.info("Starting evaluation...")
 
@@ -199,27 +215,34 @@ def evaluate(config):
     from src.preprocessing.preprocessor import DataPreprocessor
     from src.evaluation.evaluator import SystemEvaluator
 
+    # Apply dataset override if specified via --dataset
+    if dataset_override:
+        config['dataset']['primary'] = dataset_override
+        logger.info(f"Dataset overridden to: {dataset_override}")
+
+    # ── Load data ──────────────────────────────────────────────────────
     loader = DataLoader()
     try:
         df = loader.load(config)
+        logger.info(f"Dataset loaded: {len(df)} samples")
     except FileNotFoundError:
-        logger.info("Using synthetic data for evaluation...")
+        logger.info("Dataset not found — using synthetic data for evaluation...")
         df = loader.generate_synthetic(n_samples=2000)
 
+    # ── Preprocess ─────────────────────────────────────────────────────
     preprocessor = DataPreprocessor(config)
     data = preprocessor.run_pipeline(df, label_type='multiclass')
 
-    model_path = resolve_path(config['tier2']['model_path'])
-    if os.path.exists(model_path):
-        import tensorflow as tf
-        model = tf.keras.models.load_model(model_path)
+    X_test = data['X_test']
+    y_test = data['y_test']
+    logger.info(f"Test set: {X_test.shape[0]} samples, {X_test.shape[1]} features")
 
-        evaluator = SystemEvaluator(config)
-        results = evaluator.run_full_evaluation(model, data['X_test'], data['y_test'], 'Tier2-DNN')
-        evaluator.save_results()
-        logger.info("Evaluation complete. Results saved.")
-    else:
-        logger.error(f"No trained model found at {model_path}. Run training first.")
+    # ── Run evaluation for both tiers ──────────────────────────────────
+    evaluator = SystemEvaluator(config)
+    evaluator.run_full_evaluation_both_tiers(X_test, y_test)
+    evaluator.save_results()
+
+    logger.info("Evaluation complete. Results saved to evaluation_results/")
 
 
 def dashboard(config):
@@ -237,6 +260,10 @@ def main():
     parser.add_argument('--input', type=str, help='Input CSV file for detect mode')
     parser.add_argument('--config', type=str, default='config/config.yaml',
                         help='Path to config file')
+    parser.add_argument('--dataset', type=str, default=None,
+                        choices=['NSL-KDD', 'CICIDS2017', 'combined', 'synthetic'],
+                        help='Dataset to use for training/evaluation '
+                             '(overrides config.yaml). Options: NSL-KDD, CICIDS2017, combined, synthetic')
 
     args = parser.parse_args()
 
@@ -245,9 +272,9 @@ def main():
     if args.mode == 'demo':
         demo(config)
     elif args.mode == 'train':
-        train(config)
+        train(config, dataset_override=args.dataset)
     elif args.mode == 'evaluate':
-        evaluate(config)
+        evaluate(config, dataset_override=args.dataset)
     elif args.mode == 'dashboard':
         dashboard(config)
     elif args.mode == 'detect':

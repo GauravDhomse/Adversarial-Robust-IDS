@@ -34,7 +34,7 @@ Traditional IDS systems are vulnerable to adversarial attacks -- carefully craft
 
 - **Tier 1 (Signature Detection):** Fast pattern matching against a database of known attack signatures.
 - **Tier 2 (ML Detection):** Deep learning models (DNN, CNN, LSTM) trained to classify network traffic into Normal, DoS, Probe, R2L, or U2R categories.
-- **Tier 3 (Adversarial Defense):** Adversarial training, input transformation, and ensemble voting to detect and resist adversarial evasion attacks.
+- **Tier 3 (Adversarial Defense):** When Tier 2 classifies traffic as benign, Tier 3 uses an adversarially-trained model to catch evasion attacks -- malicious traffic crafted to fool standard ML models. Uses adversarial training, input transformation, and ensemble voting.
 - **GAN Module:** A Wasserstein GAN with Gradient Penalty (WGAN-GP) that generates synthetic attack traffic for data augmentation and testing.
 
 ## Features

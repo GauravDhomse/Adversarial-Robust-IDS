@@ -7,7 +7,7 @@ system:
 dataset:
   # Options: "NSL-KDD", "CICIDS2017", "combined"
   primary: "CICIDS2017"
-  path: "data/raw/NSL-KDD"
+  path: "data/raw/CICIDS2017"
   secondary_path: "data/raw/CICIDS2017"
   train_split: 0.70
   val_split: 0.15
@@ -31,6 +31,7 @@ tier2:
   model_type: "DNN"
   model_path: "models/tier2/best_model.h5"
   confidence_threshold: 0.5
+  fpr_abstain_threshold: 0.0
   training:
     epochs: 30
     batch_size: 128
@@ -47,22 +48,23 @@ tier3:
     - "models/tier3/ensemble_cnn.h5"
     - "models/tier3/ensemble_lstm.h5"
   adversarial_detection_threshold: 0.1
+  fpr_abstain_threshold: 0.7
   defense_methods:
     - "adversarial_training"
     - "input_transformation"
     - "ensemble_voting"
 
-gan:
-  latent_dim: 100
-  generator_hidden: [128, 256, 512]
-  discriminator_hidden: [512, 256]
-  epochs: 100
-  batch_size: 64
-  learning_rate: 0.0002
-  beta1: 0.5
-  beta2: 0.999
-  gradient_penalty_weight: 10
-  save_interval: 25
+# gan:
+#   latent_dim: 100
+#   generator_hidden: [128, 256, 512]
+#   discriminator_hidden: [512, 256]
+#   epochs: 100
+#   batch_size: 64
+#   learning_rate: 0.0002
+#   beta1: 0.5
+#   beta2: 0.999
+#   gradient_penalty_weight: 10
+#   save_interval: 25
 
 adversarial_attacks:
   fgsm:

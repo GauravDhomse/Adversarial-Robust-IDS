@@ -71,14 +71,18 @@ The system has four major components. Here is a simplified diagram of how they i
                              | NO
                     +--------v---------+
                     |   TIER 2:        |
-                    |   ML Detection   |     Benign?
-                    |   (DNN/CNN/LSTM) +---> YES --> PASS (normal traffic)
+                    |   ML Detection   |     Attack detected?
+                    |   (DNN/CNN/LSTM) +---> YES --> ALERT (Tier 2)
                     +--------+---------+
-                             | ATTACK DETECTED
+                             | BENIGN (might be adversarial evasion)
                     +--------v---------+
                     |   TIER 3:        |
-                    |   Adversarial    |     Adversarial?
-                    |   Defense        +---> ALERT (with adversarial flag)
+                    |   Adversarial    |     Evasion caught?
+                    |   Defense        +---> YES --> ALERT (CRITICAL)
+                    +--------+---------+
+                             | NO
+                    +--------v---------+
+                    |   BENIGN         |  (all tiers agree: safe)
                     +------------------+
 
                     +------------------+
@@ -112,7 +116,7 @@ Implementation: `src/tier2_ml_detection/models.py`, `train.py`, `ml_detector.py`
 
 ### Tier 3: Adversarial Defense
 
-How it works: When Tier 2 detects an attack, Tier 3 checks whether the input might be an adversarial example (a crafted input designed to fool the ML model). It uses three defense strategies:
+How it works: When Tier 2 classifies traffic as benign, Tier 3 provides a second opinion using an adversarially-trained model. This catches adversarial evasion attacks -- malicious traffic that has been carefully crafted to fool Tier 2's standard ML model into misclassifying it as normal. It uses three defense strategies:
 
 1. **Adversarial Training:** The model is retrained on a mix of clean samples (40%), FGSM adversarial samples (30%), and PGD adversarial samples (30%). This makes the model inherently robust.
 
@@ -205,7 +209,7 @@ PyTorch is installed separately because it has a different index URL for the CPU
 pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
 ```
 
-If you have an NVIDIA GPU and want GPU acceleration, use the official PyTorch install command from https://pytorch.org/get-started/locally/ instead.
+If you have an NVIDIA GPU and want GPU acceleration, use the official PyTorch install command from  / instead.
 
 ### Step 5: Install All Other Dependencies
 
@@ -927,15 +931,15 @@ If Tier 2 is enabled and preprocessed features are available:
 1. The feature vector is reshaped for the model type (DNN=flat, CNN=add channel dim, LSTM=add timestep dim).
 2. The Keras model predicts class probabilities.
 3. The predicted class is the one with the highest probability.
-4. If the predicted class is 0 (Normal) or the confidence is below the threshold (default 0.5) --> **BENIGN: No attack detected.** The detection stops here.
-5. If an attack is detected with sufficient confidence --> Continue to Tier 3.
+4. If an attack is detected with sufficient confidence (class != 0 and confidence >= threshold) --> **ALERT: Attack detected (Tier 2).** An alert is created with the attack type and confidence.
+5. If the predicted class is 0 (Normal) or the confidence is below the threshold (default 0.5) --> Tier 2 says benign, but this might be an adversarial evasion attack. Continue to Tier 3.
 
-### Step 4: Tier 3 -- Adversarial Robustness Check
+### Step 4: Tier 3 -- Adversarial Evasion Check
 
-If Tier 3 is enabled:
+If Tier 3 is enabled, it examines samples that Tier 2 classified as benign. The purpose is to catch adversarial evasion attacks -- malicious traffic crafted to fool Tier 2's standard ML model.
 
 1. **Adversarial Detection (Feature Squeezing):**
-   - The original feature vector is passed to the robust model to get prediction A.
+   - The original feature vector is passed to the adversarially-trained robust model to get prediction A.
    - The feature vector is "squeezed" (bit-depth reduced to 16 levels).
    - The squeezed vector is passed to the robust model to get prediction B.
    - The L1 distance between prediction A and prediction B is computed.
@@ -947,15 +951,13 @@ If Tier 3 is enabled:
    - The final prediction is the class with the highest averaged probability.
    - The agreement score measures how many models agree on the prediction.
 
-3. **Severity Assignment:**
-   - If adversarial is detected --> CRITICAL
-   - If confidence > 0.9 and agreement > 0.8 --> HIGH
-   - If confidence > 0.7 --> MEDIUM
-   - Otherwise --> LOW
+3. **Decision:**
+   - If adversarial evasion is detected OR the robust model reclassifies the sample as an attack --> **ALERT (Tier 3):** Adversarial evasion caught.
+   - Severity: CRITICAL if adversarial, HIGH if reclassified as attack.
+   - If the robust model also agrees it is benign --> **BENIGN: All tiers confirm safe traffic.**
 
 4. **Alert Creation:**
-   - An alert is generated with tier=3 (if adversarial) or tier=2 (if normal attack).
-   - The alert includes attack type, severity, confidence, adversarial flag, priority score, and timestamp.
+   - An alert is generated with tier=3, the attack type, severity, confidence, adversarial flag, priority score, and timestamp.
 
 ### Step 5: Alert Output
 

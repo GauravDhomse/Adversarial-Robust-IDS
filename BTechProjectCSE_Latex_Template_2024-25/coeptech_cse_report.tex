@@ -1,0 +1,150 @@
+%_____________________________________________________________________________________________
+% LATEX Template: Department of Comp/IT BTech Project Reports
+% Main Report
+%_____________________________________________________________________________________________
+
+\documentclass[a4paper,12pt,onecolumn]{report}
+
+%_____________________________________________________________________________________________
+% Inclusion of Required Packages
+%_____________________________________________________________________________________________
+\usepackage[T1]{fontenc}
+\usepackage{graphicx}
+\usepackage{color}
+\usepackage{epsfig,float}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{listings}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{tabularx}
+\usepackage{url}
+
+%_____________________________________________________________________________________________
+% Page Layout
+%_____________________________________________________________________________________________
+
+\usepackage[left=2.5cm,top=2cm,right=2cm,bottom=2cm,bindingoffset=0.5cm]{geometry}
+
+\setlength{\textwidth}{6.5in}
+\setlength{\textheight}{10in}
+\setlength{\topmargin}{0.0in}
+\setlength{\oddsidemargin}{0.0in}
+\setlength{\headheight}{0.0in}
+\setlength{\headsep}{0.0in}
+\setlength{\topskip}{0.0in}
+
+%_____________________________________________________________________________________________
+% Font Definition
+%_____________________________________________________________________________________________
+\fontfamily{cmr}
+\fontseries{m}
+\fontshape{n}
+\fontsize{14pt}{5}
+\linespread{1.5}
+\selectfont
+
+%_____________________________________________________________________________________________
+% Graphics path
+%_____________________________________________________________________________________________
+\graphicspath{{../Report_SVGs_1/}{./}}
+\DeclareGraphicsExtensions{.png,.pdf,.jpg}
+
+%_____________________________________________________________________________________________
+% Hyperref setup
+%_____________________________________________________________________________________________
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=blue,
+    urlcolor=blue
+}
+
+%_____________________________________________________________________________________________
+% Code listing style
+%_____________________________________________________________________________________________
+\lstset{
+    basicstyle=\small\ttfamily,
+    breaklines=true,
+    frame=single,
+    backgroundcolor=\color{gray!10},
+    keywordstyle=\color{blue},
+    commentstyle=\color{green!50!black},
+    stringstyle=\color{red!60!black},
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    tabsize=4
+}
+
+%_____________________________________________________________________________________________
+% Main report starts here
+%_____________________________________________________________________________________________
+
+\begin{document}
+\input{titlepage.tex}
+\input{certi.tex}
+\input{abstract.tex}
+
+\tableofcontents
+
+\listoftables
+\addcontentsline{toc}{chapter}{List of Tables}
+
+\listoffigures
+\addcontentsline{toc}{chapter}{List of Figures}
+
+\chapter*{List of Symbols and Abbreviations}
+\addcontentsline{toc}{chapter}{List of Symbols and Abbreviations}
+
+\begin{tabular}{ll}
+\textbf{IDS} & Intrusion Detection System \\
+\textbf{NIDS} & Network Intrusion Detection System \\
+\textbf{DNN} & Deep Neural Network \\
+\textbf{CNN} & Convolutional Neural Network \\
+\textbf{LSTM} & Long Short-Term Memory \\
+\textbf{GAN} & Generative Adversarial Network \\
+\textbf{WGAN-GP} & Wasserstein GAN with Gradient Penalty \\
+\textbf{FGSM} & Fast Gradient Sign Method \\
+\textbf{PGD} & Projected Gradient Descent \\
+\textbf{C\&W} & Carlini and Wagner Attack \\
+\textbf{SMOTE} & Synthetic Minority Over-sampling Technique \\
+\textbf{RFE} & Recursive Feature Elimination \\
+\textbf{FPR} & False Positive Rate \\
+\textbf{FNR} & False Negative Rate \\
+\textbf{AUC-ROC} & Area Under Receiver Operating Characteristic Curve \\
+\textbf{CICIDS2017} & Canadian Institute for Cybersecurity IDS 2017 Dataset \\
+\textbf{NSL-KDD} & National Science Lab -- Knowledge Discovery Dataset \\
+\textbf{DoS} & Denial of Service \\
+\textbf{DDoS} & Distributed Denial of Service \\
+\textbf{R2L} & Remote to Local Attack \\
+\textbf{U2R} & User to Root Attack \\
+\textbf{XSS} & Cross-Site Scripting \\
+\textbf{IoT} & Internet of Things \\
+\textbf{ML} & Machine Learning \\
+\textbf{DL} & Deep Learning \\
+\textbf{AI} & Artificial Intelligence \\
+\end{tabular}
+
+\newpage
+\pagenumbering{arabic}
+
+\input{chapter_1.tex}
+\input{chapter_2.tex}
+\input{chapter_3.tex}
+\input{chapter_4.tex}
+\input{chapter_5.tex}
+\input{chapter_6.tex}
+\input{chapter_7.tex}
+
+\appendix
+\input{appendix_a.tex}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

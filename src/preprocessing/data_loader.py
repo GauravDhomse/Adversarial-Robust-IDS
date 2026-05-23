@@ -89,6 +89,9 @@ class DataLoader:
             return self.load_cicids2017(path)
         elif dataset_name == 'combined':
             return self.load_combined(config)
+        elif dataset_name == 'synthetic':
+            print("Using synthetic dataset (5000 samples)...")
+            return self.generate_synthetic(n_samples=5000)
         else:
             raise ValueError(f"Unknown dataset: {dataset_name}")
 

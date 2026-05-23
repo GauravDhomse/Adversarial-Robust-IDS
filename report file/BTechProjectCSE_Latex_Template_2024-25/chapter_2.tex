@@ -1,0 +1,87 @@
+%_____________________________________________________________________________________________
+% Chapter 2: Literature Review
+%_____________________________________________________________________________________________
+
+\chapter{Literature Review}
+
+This chapter reviews existing research in intrusion detection systems, deep learning-based approaches, adversarial attacks and defenses, and data augmentation for network security.
+
+\section{Traditional Intrusion Detection Systems}
+
+Diana et al. \cite{diana2025overview} surveyed IDS literature from 2019--2024, categorizing systems into signature-based, anomaly-based, and behavior-based methods deployed as NIDS, HIDS, or hybrid architectures. The survey found that signature-based systems offer high precision for known attacks but cannot detect zero-day threats, while anomaly-based systems detect novel threats at the cost of higher false positives. Deep learning approaches with Random Neural Networks achieved up to 99\% accuracy with 97\% detection rate.
+
+\section{Deep Learning-Based Intrusion Detection}
+
+\subsection{CNN-Based Approaches}
+
+Ashiku and Dagli \cite{ashiku2021nids} proposed a CNN-based NIDS with double-stacked convolutional layers, achieving 95.6\% accuracy on the UNSW-NB15 dataset. Detection rates for underrepresented classes (Worms, Shellcode) were notably lower, highlighting the class imbalance challenge.
+
+\subsection{CNN and RNN Comparative Analysis}
+
+Azeez et al. \cite{azeez2024cnnrnn} compared CNNs and RNNs on two benchmarks: the RNN achieved 96.20\% on NSL-KDD while the CNN achieved 95.20\% on CICIDS2017. This demonstrated that RNNs are superior for sequential patterns while CNNs excel at spatial patterns.
+
+\subsection{DNN and RNN with Feature Selection}
+
+Mohammed and Gbashi \cite{mohammed2021nslkdd} combined DNN for binary classification with RNN for multi-class classification on NSL-KDD, using RFC-RFE to select 25 features. The DNN achieved 94\% binary accuracy; the RNN achieved 96\% for DoS detection. Deeper 4-layer architectures consistently outperformed shallower ones.
+
+\section{Hybrid Deep Learning Frameworks}
+
+\subsection{CNN-LSTM Ensemble for IoT}
+
+Chen and Feng \cite{chen2026hybrid} proposed a CNN-LSTM ensemble for IIoT environments using ADASYN for class balancing and RFE for feature selection. The system achieved 99\% accuracy on CICIDS and 98.89\% on KDDCup99 across five benchmark datasets.
+
+\subsection{Autoencoder-Enhanced DNN for Cloud Security}
+
+Moorthy \cite{moorthy2026dlids} developed an Autoencoder-DNN system for cloud IDS, achieving 99.12\% accuracy on UNSW-NB15. Ablation showed progressive improvement: basic DNN (95.20\%), autoencoder-enhanced (98.15\%), full model (99.12\%). The authors identified adversarial susceptibility as a key limitation -- a gap our project directly addresses.
+
+\section{Reinforcement Learning for Open-Set Detection}
+
+Tiwari et al. \cite{tiwari2026dqnids} proposed DQN-IDS, integrating 1D-CNN with Deep Q-Network for open-set IDS. Using CNN-extracted confidence metrics as DQN state representations, the system achieved 97.83\% F1-score for known vs. unknown classification on CICIDS-2017, representing the first RL application to open-set IDS.
+
+\section{Data Augmentation for IDS}
+
+Mohammad et al. \cite{mohammad2024augmentation} evaluated five DL architectures with SMOTE-based augmentation across four datasets. Augmentation improved minority class detection but reduced overall CICIDS2017 accuracy from 98\% to 85\%, suggesting a trade-off between accuracy and per-class balance.
+
+\section{Explainable IDS}
+
+Shetty \cite{shetty2026explainable} combined Random Forest with SHAP for explainable IDS on CICIDS2017, achieving 92\% accuracy and 81\% recall. While enhancing interpretability, the 81\% recall indicates 19\% of attacks were missed, highlighting the need for more sophisticated methods.
+
+\section{Summary of Literature}
+
+Table \ref{tab:lit_summary} summarizes the key findings from the reviewed literature.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Reviewed Literature}
+\label{tab:lit_summary}
+\small
+\begin{tabular}{|p{2.5cm}|p{2cm}|p{2.5cm}|p{2cm}|p{3cm}|}
+\hline
+\textbf{Authors} & \textbf{Year} & \textbf{Method} & \textbf{Accuracy} & \textbf{Dataset} \\
+\hline
+Diana et al. & 2025 & Survey/Review & Up to 99\% & Multiple \\
+\hline
+Ashiku \& Dagli & 2021 & CNN + MLP & 95.6\% & UNSW-NB15 \\
+\hline
+Azeez et al. & 2024 & CNN vs RNN & 96.2\% & NSL-KDD, CICIDS2017 \\
+\hline
+Mohammed \& Gbashi & 2021 & DNN + RNN + RFE & 96\% & NSL-KDD \\
+\hline
+Chen \& Feng & 2026 & CNN + LSTM & 99\% & 5 datasets \\
+\hline
+Moorthy & 2026 & Autoencoder + DNN & 99.12\% & UNSW-NB15 \\
+\hline
+Tiwari et al. & 2026 & CNN + DQN (RL) & 97.83\% & CICIDS-2017 \\
+\hline
+Mohammad et al. & 2024 & CNN + BiLSTM + Aug. & 85\% & 4 datasets \\
+\hline
+Shetty & 2026 & Random Forest + SHAP & 92\% & CICIDS2017 \\
+\hline
+\textbf{Our Work} & \textbf{2026} & \textbf{Multi-Tier + Adv. Training} & \textbf{99.25\% / 87.76\%} & \textbf{CICIDS2017} \\
+\hline
+\end{tabular}
+\end{table}
+
+The literature reveals that while deep learning-based IDS achieve remarkable performance on clean data, significant gaps remain in adversarial robustness and multi-tier defense integration. Our work addresses these gaps through a comprehensive multi-tier architecture with built-in adversarial defenses.
+
+%_____________________________________________________________________________________________

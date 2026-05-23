@@ -21,16 +21,10 @@ data/adversarial/*
 !data/processed/.gitkeep
 !data/adversarial/.gitkeep
 
-# Model files (too large for git)
-models/tier1/*.pkl
-models/tier2/*.h5
-models/tier2/*.keras
-models/tier3/*.pth
-models/gan/*.pth
-models/preprocessing/*.pkl
-
-# Logs
-logs/*.log
+# Model files
+# (Uploading trained models intentionally)
+# models/
+evaluation_results/
 
 # Jupyter
 .ipynb_checkpoints/

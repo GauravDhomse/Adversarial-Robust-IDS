@@ -1,48 +1,511 @@
 {
+  "tier1": {
+    "total_signatures": 32,
+    "signatures_by_category": {
+      "dos_attacks": 3,
+      "port_scan": 1,
+      "brute_force": 2,
+      "web_attacks": 2,
+      "botnet": 1,
+      "dos": 6,
+      "probe": 2,
+      "r2l": 6,
+      "u2r": 2
+    },
+    "test_set_attacks": 63882,
+    "test_set_normal": 314473,
+    "note": "Tier 1 uses raw traffic features (pre-preprocessing). Numeric evaluation is approximate on preprocessed data."
+  },
   "Tier2-DNN_clean": {
-    "accuracy": 0.38333333333333336,
-    "precision": 0.39720049627791565,
-    "recall": 0.38333333333333336,
-    "f1_score": 0.3899751248115885,
+    "accuracy": 0.9924885358988251,
+    "precision": 0.9943092106577363,
+    "recall": 0.9924885358988251,
+    "f1_score": 0.9930727777707239,
     "confusion_matrix": [
       [
-        104,
-        32,
-        22,
-        15,
-        9
+        311757,
+        688,
+        526,
+        1452,
+        50
       ],
       [
-        39,
-        6,
-        3,
+        86,
+        48173,
+        0,
+        8,
+        0
+      ],
+      [
         4,
-        5
+        4,
+        13611,
+        4,
+        0
       ],
       [
-        13,
-        10,
+        14,
         3,
-        3,
-        1
+        0,
+        1970,
+        0
       ],
       [
-        11,
-        2,
-        2,
-        2,
+        3,
+        0,
+        0,
+        0,
         2
+      ]
+    ],
+    "fpr": 0.001848915976498243,
+    "fnr": 0.12400412931877643,
+    "auc_roc": 0.999836493290052
+  },
+  "tier2_per_class_clean": {
+    "Normal": {
+      "class_id": 0,
+      "precision": 0.9996569017263935,
+      "recall": 0.9913633284892502,
+      "f1_score": 0.9954928417130076,
+      "support": 314473,
+      "accuracy": 0.9913633284892502,
+      "fpr": 0.0016749632134247518
+    },
+    "DoS": {
+      "class_id": 1,
+      "precision": 0.985778014242449,
+      "recall": 0.9980524996374335,
+      "f1_score": 0.9918772841921037,
+      "support": 48267,
+      "accuracy": 0.9980524996374335,
+      "fpr": 0.002105499139623373
+    },
+    "Probe": {
+      "class_id": 2,
+      "precision": 0.9627926717125274,
+      "recall": 0.999119136754019,
+      "f1_score": 0.9806195965417868,
+      "support": 13623,
+      "accuracy": 0.999119136754019,
+      "fpr": 0.0014421547876248863
+    },
+    "R2L": {
+      "class_id": 3,
+      "precision": 0.5736750145602796,
+      "recall": 0.9914443885254152,
+      "f1_score": 0.7268031728463383,
+      "support": 1987,
+      "accuracy": 0.9914443885254152,
+      "fpr": 0.003889809973217702
+    },
+    "U2R": {
+      "class_id": 4,
+      "precision": 0.038461538461538464,
+      "recall": 0.4,
+      "f1_score": 0.07017543859649122,
+      "support": 5,
+      "accuracy": 0.4,
+      "fpr": 0.0001321527686005022
+    }
+  },
+  "Tier2-DNN_robust_fgsm": {
+    "clean_accuracy": 0.9926,
+    "robust_accuracy": 0.3642,
+    "accuracy_drop": 0.6284000000000001,
+    "robustness_ratio": 0.3669151722748338
+  },
+  "tier2_per_class_robust_fgsm": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9890170236133993,
+      "robust_accuracy": 1.0,
+      "accuracy_drop": -0.010982976386600729,
+      "robustness_ratio": 1.011104941699056,
+      "support": 1821
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.9982316534040672,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9982316534040672,
+      "robustness_ratio": 0.0,
+      "support": 1131
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.9971181556195965,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9971181556195965,
+      "robustness_ratio": 0.0,
+      "support": 1041
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.9910179640718563,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9910179640718563,
+      "robustness_ratio": 0.0,
+      "support": 1002
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.4,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.4,
+      "robustness_ratio": 0.0,
+      "support": 5
+    }
+  },
+  "Tier2-DNN_robust_pgd": {
+    "clean_accuracy": 0.9926,
+    "robust_accuracy": 0.3642,
+    "accuracy_drop": 0.6284000000000001,
+    "robustness_ratio": 0.3669151722748338
+  },
+  "tier2_per_class_robust_pgd": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9890170236133993,
+      "robust_accuracy": 1.0,
+      "accuracy_drop": -0.010982976386600729,
+      "robustness_ratio": 1.011104941699056,
+      "support": 1821
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.9982316534040672,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9982316534040672,
+      "robustness_ratio": 0.0,
+      "support": 1131
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.9971181556195965,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9971181556195965,
+      "robustness_ratio": 0.0,
+      "support": 1041
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.9910179640718563,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.9910179640718563,
+      "robustness_ratio": 0.0,
+      "support": 1002
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.4,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.4,
+      "robustness_ratio": 0.0,
+      "support": 5
+    }
+  },
+  "Tier3-RobustDNN_clean": {
+    "accuracy": 0.9678096862735038,
+    "precision": 0.9994055311583749,
+    "recall": 0.9678096862735038,
+    "f1_score": 0.9833270553463548,
+    "confusion_matrix": [
+      [
+        301806,
+        622,
+        4733,
+        4413,
+        183
       ],
       [
+        69,
         8,
         2,
+        7,
+        0
+      ],
+      [
+        4,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        2,
+        0,
         1,
+        11,
+        0
+      ],
+      [
+        2,
         1,
+        0,
+        0,
         0
       ]
     ],
-    "fpr": 0.2071154684132363,
-    "fnr": 0.823609022556391,
-    "auc_roc": 0.46818443627162004
+    "fpr": 0.15031419343564814,
+    "fnr": 0.6306363098604237,
+    "auc_roc": 0.948734022484666
+  },
+  "tier3_per_class_clean": {
+    "Normal": {
+      "class_id": 0,
+      "precision": 0.9997449342957371,
+      "recall": 0.9680809091696417,
+      "f1_score": 0.9836581709145428,
+      "support": 311757,
+      "accuracy": 0.9680809091696417,
+      "fpr": 0.719626168224299
+    },
+    "DoS": {
+      "class_id": 1,
+      "precision": 0.012678288431061807,
+      "recall": 0.09302325581395349,
+      "f1_score": 0.022315202231520222,
+      "support": 86,
+      "accuracy": 0.09302325581395349,
+      "fpr": 0.001998216679817049
+    },
+    "Probe": {
+      "class_id": 2,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 4,
+      "accuracy": 0.0,
+      "fpr": 0.015186301545565318
+    },
+    "R2L": {
+      "class_id": 3,
+      "precision": 0.002482509591514331,
+      "recall": 0.7857142857142857,
+      "f1_score": 0.0049493813273340835,
+      "support": 14,
+      "accuracy": 0.7857142857142857,
+      "fpr": 0.014173480840147508
+    },
+    "U2R": {
+      "class_id": 4,
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1_score": 0.0,
+      "support": 3,
+      "accuracy": 0.0,
+      "fpr": 0.0005867998884118245
+    }
+  },
+  "Tier3-RobustDNN-Full_clean": {
+    "accuracy": 0.9646178853193429,
+    "precision": 0.9804371276635603,
+    "recall": 0.9646178853193429,
+    "f1_score": 0.9702989002978969,
+    "confusion_matrix": [
+      [
+        302239,
+        957,
+        5308,
+        5780,
+        189
+      ],
+      [
+        989,
+        47201,
+        17,
+        60,
+        0
+      ],
+      [
+        52,
+        6,
+        13560,
+        5,
+        0
+      ],
+      [
+        18,
+        2,
+        1,
+        1966,
+        0
+      ],
+      [
+        2,
+        1,
+        0,
+        0,
+        2
+      ]
+    ],
+    "fpr": 0.010033458602136884,
+    "fnr": 0.13523637845622116,
+    "auc_roc": 0.9970291286314904
+  },
+  "Tier3-RobustDNN_robust_fgsm": {
+    "clean_accuracy": 0.9581497797356828,
+    "robust_accuracy": 0.8645374449339207,
+    "accuracy_drop": 0.09361233480176212,
+    "robustness_ratio": 0.9022988505747126
+  },
+  "tier3_per_class_robust_fgsm": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9622431982232094,
+      "robust_accuracy": 0.8711826762909495,
+      "accuracy_drop": 0.09106052193225989,
+      "robustness_ratio": 0.9053664166185804,
+      "support": 1801
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.5,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.5,
+      "robustness_ratio": 0.0,
+      "support": 2
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.0,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.0,
+      "robustness_ratio": 0,
+      "support": 2
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.75,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.75,
+      "robustness_ratio": 0.0,
+      "support": 8
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.0,
+      "robust_accuracy": 0.3333333333333333,
+      "accuracy_drop": -0.3333333333333333,
+      "robustness_ratio": 0,
+      "support": 3
+    }
+  },
+  "Tier3-RobustDNN_robust_pgd": {
+    "clean_accuracy": 0.9581497797356828,
+    "robust_accuracy": 0.788546255506608,
+    "accuracy_drop": 0.16960352422907488,
+    "robustness_ratio": 0.8229885057471265
+  },
+  "tier3_per_class_robust_pgd": {
+    "Normal": {
+      "class_id": 0,
+      "clean_accuracy": 0.9622431982232094,
+      "robust_accuracy": 0.7945585785674625,
+      "accuracy_drop": 0.16768461965574688,
+      "robustness_ratio": 0.825735718407386,
+      "support": 1801
+    },
+    "DoS": {
+      "class_id": 1,
+      "clean_accuracy": 0.5,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.5,
+      "robustness_ratio": 0.0,
+      "support": 2
+    },
+    "Probe": {
+      "class_id": 2,
+      "clean_accuracy": 0.0,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.0,
+      "robustness_ratio": 0,
+      "support": 2
+    },
+    "R2L": {
+      "class_id": 3,
+      "clean_accuracy": 0.75,
+      "robust_accuracy": 0.0,
+      "accuracy_drop": 0.75,
+      "robustness_ratio": 0.0,
+      "support": 8
+    },
+    "U2R": {
+      "class_id": 4,
+      "clean_accuracy": 0.0,
+      "robust_accuracy": 0.3333333333333333,
+      "accuracy_drop": -0.3333333333333333,
+      "robustness_ratio": 0,
+      "support": 3
+    }
+  },
+  "comparison_tier1_tier2": {
+    "tier1": {
+      "type": "Signature-Based",
+      "total_signatures": 32,
+      "categories_covered": [
+        "dos_attacks",
+        "port_scan",
+        "brute_force",
+        "web_attacks",
+        "botnet",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "tier2": {
+      "type": "ML-DNN (Keras)",
+      "clean_accuracy": 0.9924885358988251,
+      "clean_f1": 0.9930727777707239,
+      "clean_precision": 0.9943092106577363,
+      "clean_recall": 0.9924885358988251,
+      "fgsm_robust_accuracy": 0.3642,
+      "pgd_robust_accuracy": 0.3642,
+      "fgsm_accuracy_drop": 0.6284000000000001,
+      "pgd_accuracy_drop": 0.6284000000000001
+    }
+  },
+  "comparison_all_tiers": {
+    "tier1": {
+      "type": "Signature-Based",
+      "total_signatures": 32,
+      "categories_covered": [
+        "dos_attacks",
+        "port_scan",
+        "brute_force",
+        "web_attacks",
+        "botnet",
+        "dos",
+        "probe",
+        "r2l",
+        "u2r"
+      ]
+    },
+    "tier2": {
+      "type": "ML-DNN (Keras)",
+      "clean_accuracy": 0.9924885358988251,
+      "clean_f1": 0.9930727777707239,
+      "clean_precision": 0.9943092106577363,
+      "clean_recall": 0.9924885358988251,
+      "fgsm_robust_accuracy": 0.3642,
+      "pgd_robust_accuracy": 0.3642,
+      "fgsm_accuracy_drop": 0.6284000000000001,
+      "pgd_accuracy_drop": 0.6284000000000001
+    },
+    "tier3": {
+      "type": "Adversarially-Trained DNN (PyTorch)",
+      "clean_accuracy": 0.9678096862735038,
+      "clean_f1": 0.9833270553463548,
+      "clean_precision": 0.9994055311583749,
+      "clean_recall": 0.9678096862735038,
+      "fgsm_robust_accuracy": 0.8645374449339207,
+      "pgd_robust_accuracy": 0.788546255506608,
+      "fgsm_accuracy_drop": 0.09361233480176212,
+      "pgd_accuracy_drop": 0.16960352422907488,
+      "note": "Evaluated only on Tier-2-classified-benign samples (adversarial evasion check)"
+    }
   }
 }

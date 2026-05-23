@@ -1,0 +1,186 @@
+%_____________________________________________________________________________________________
+% Chapter 5: Experimental Setup
+%_____________________________________________________________________________________________
+
+\chapter{Experimental Setup}
+
+This chapter describes the dataset, environment, model configurations, and evaluation metrics used in the experiments.
+
+\section{Dataset Description}
+
+\subsection{CICIDS2017 Dataset}
+
+The primary evaluation dataset is CICIDS2017 \cite{azeez2024cnnrnn, tiwari2026dqnids, shetty2026explainable}, generated over 5 days containing both benign traffic and various attacks across 8 CSV files with over 2.8 million network flow records and 78 features per flow. Attack types are mapped to five categories as shown in Table \ref{tab:attack_mapping}.
+
+\begin{table}[H]
+\centering
+\caption{Attack Category Mapping}
+\label{tab:attack_mapping}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Category} & \textbf{Label} & \textbf{Attack Types Included} \\
+\hline
+Normal & 0 & BENIGN \\
+\hline
+DoS & 1 & DoS Hulk, DoS Slowloris, DoS Slowhttptest, DoS GoldenEye, DDoS, Heartbleed \\
+\hline
+Probe & 2 & PortScan \\
+\hline
+R2L & 3 & FTP-Patator, SSH-Patator, Web Attack (Brute Force, XSS, SQL Injection) \\
+\hline
+U2R & 4 & Bot, Infiltration \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{NSL-KDD Dataset}
+
+As a secondary dataset, NSL-KDD contains 125,973 training and 22,544 test samples with 41 features, categorized into the same 5 attack classes.
+
+\section{Data Splitting Strategy}
+
+\begin{table}[H]
+\centering
+\caption{Dataset Split Configuration}
+\label{tab:data_split}
+\begin{tabular}{|l|c|l|}
+\hline
+\textbf{Split} & \textbf{Proportion} & \textbf{Purpose} \\
+\hline
+Training Set & 70\% & Model training \\
+\hline
+Validation Set & 15\% & Selecting best model \\
+\hline
+Test Set & 15\% & Final evaluation (clean and adversarial) \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Hardware and Software Environment}
+
+\begin{table}[H]
+\centering
+\caption{Hardware Specifications}
+\label{tab:hardware}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Component} & \textbf{Specification} \\
+\hline
+Minimum RAM & 8 GB \\
+\hline
+Recommended RAM & 16 GB \\
+\hline
+GPU (Optional) & CUDA-compatible for accelerated training \\
+\hline
+Storage & 10+ GB for datasets and models \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Software Dependencies}
+\label{tab:software}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Package} & \textbf{Version} & \textbf{Purpose} \\
+\hline
+Python & 3.9+ & Programming language \\
+\hline
+TensorFlow/Keras & 2.13--2.15 & Tier 2 model training \\
+\hline
+PyTorch & Latest & Tier 3 adversarial training, attacks \\
+\hline
+scikit-learn & 1.3--1.4 & Preprocessing, metrics \\
+\hline
+pandas/numpy & 2.0+/1.24+ & Data manipulation \\
+\hline
+imbalanced-learn & 0.11--0.12 & SMOTE class balancing \\
+\hline
+Streamlit & 1.25--1.39 & Interactive dashboard \\
+\hline
+Plotly/matplotlib & 5.15+/3.7+ & Visualizations \\
+\hline
+ART & 1.15--1.17 & Adversarial Robustness Toolbox \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Model Configurations}
+
+\begin{table}[H]
+\centering
+\caption{Tier 2 Training Configuration}
+\label{tab:tier2_config}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Model Type & DNN (primary), CNN, LSTM \\
+\hline
+Input Features / Output Classes & 35 / 5 \\
+\hline
+Epochs / Batch Size & 30 / 128 \\
+\hline
+Learning Rate / Optimizer & 0.001 / Adam \\
+\hline
+Dropout Rate & 0.3 \\
+\hline
+Early Stopping Patience & 5 epochs \\
+\hline
+Loss Function & Categorical Cross-Entropy \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Tier 3 Adversarial Training Configuration}
+\label{tab:tier3_config}
+\begin{tabular}{|l|l|}
+\hline
+\textbf{Parameter} & \textbf{Value} \\
+\hline
+Epochs & 20 \\
+\hline
+Clean / FGSM / PGD Ratio & 40\% / 30\% / 30\% \\
+\hline
+FGSM/PGD Epsilon ($\epsilon$) & 0.1 \\
+\hline
+PGD Step Size ($\alpha$) / Iterations & 0.01 / 20 (train), 40 (eval) \\
+\hline
+Optimizer / Loss & Adam / Cross-Entropy \\
+\hline
+\end{tabular}
+\end{table}
+
+\section{Evaluation Metrics}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{07_evaluation_framework}
+\caption{Evaluation Framework}
+\label{fig:eval_framework}
+\end{figure}
+
+\subsection{Classification Metrics}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Accuracy:} $\frac{TP + TN}{TP + TN + FP + FN}$ -- overall correct classification rate.
+    \item \textbf{Precision:} $\frac{TP}{TP + FP}$ -- proportion of predicted positives that are true positives.
+    \item \textbf{Recall:} $\frac{TP}{TP + FN}$ -- proportion of actual positives correctly identified.
+    \item \textbf{F1-Score:} $2 \cdot \frac{Precision \cdot Recall}{Precision + Recall}$ -- harmonic mean of precision and recall.
+    \item \textbf{FPR/FNR:} False positive and false negative rates.
+    \item \textbf{AUC-ROC:} Discrimination ability across all thresholds.
+\end{itemize}
+
+\subsection{Adversarial Robustness Metrics}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Clean Accuracy:} Accuracy on unperturbed test data.
+    \item \textbf{Robust Accuracy:} Accuracy on adversarially perturbed data.
+    \item \textbf{Accuracy Drop:} $\Delta = A_{clean} - A_{robust}$.
+    \item \textbf{Robustness Ratio:} $R = A_{robust} / A_{clean}$, indicating performance retention under attack.
+\end{itemize}
+
+%_____________________________________________________________________________________________

@@ -1,0 +1,19 @@
+{
+  "tier1": {
+    "total_signatures": 32,
+    "signatures_by_category": {
+      "dos_attacks": 3,
+      "port_scan": 1,
+      "brute_force": 2,
+      "web_attacks": 2,
+      "botnet": 1,
+      "dos": 6,
+      "probe": 2,
+      "r2l": 6,
+      "u2r": 2
+    },
+    "test_set_attacks": 63882,
+    "test_set_normal": 314473,
+    "note": "Tier 1 uses raw traffic features (pre-preprocessing). Numeric evaluation is approximate on preprocessed data."
+  }
+}

@@ -1,6 +1,7 @@
 import numpy as np
 import torch
 import torch.nn as nn
+import torch.nn.functional as F
 
 
 class PyTorchDNN(nn.Module):
@@ -78,6 +79,99 @@ def evaluate_attack(model, x_clean, x_adv, y_true):
         'samples_attacked': int(num_correct),
         'samples_fooled': int((correctly_classified & misclassified_after).sum()) if num_correct > 0 else 0
     }
+
+
+def cw_attack_pytorch(model, x, y, c=1.0, lr=0.01, max_iter=50,
+                       kappa=0.0, device=None):
+    """Lightweight Carlini-Wagner L2 attack (PyTorch, no ART dependency).
+
+    Optimises a tanh-bounded delta to minimise ||delta||_2 + c * f(x+delta),
+    where f(.) is the margin-based loss between the true class logit and
+    the highest other-class logit.
+    """
+    if device is None:
+        device = next(model.parameters()).device
+    model.eval()
+
+    x = x.to(device).detach()
+    y = y.to(device).detach().long()
+
+    # Parameterise via tanh so we always stay in valid range [x_min, x_max]
+    x_min = x.min().item()
+    x_max = x.max().item()
+    span = max(x_max - x_min, 1e-6)
+    # Initial w such that tanh(w) maps to x: w = atanh((2*(x - x_min)/span) - 1)
+    init = (2.0 * (x - x_min) / span - 1.0).clamp(-0.999, 0.999)
+    w = torch.atanh(init).clone().detach().requires_grad_(True)
+
+    optimizer = torch.optim.Adam([w], lr=lr)
+    best_adv = x.clone().detach()
+
+    n_classes = None
+    for _ in range(max_iter):
+        optimizer.zero_grad()
+        x_adv = x_min + (torch.tanh(w) + 1.0) * span / 2.0
+        logits = model(x_adv)
+        if n_classes is None:
+            n_classes = logits.shape[1]
+        true_logit = logits.gather(1, y.unsqueeze(1)).squeeze(1)
+        # Mask the true class out before taking max
+        mask = F.one_hot(y, n_classes).bool()
+        other_logit = logits.masked_fill(mask, float('-inf')).max(dim=1).values
+        f_loss = torch.clamp(true_logit - other_logit + kappa, min=0)
+        l2 = (x_adv - x).pow(2).sum(dim=1)
+        loss = (l2 + c * f_loss).mean()
+        loss.backward()
+        optimizer.step()
+        best_adv = x_adv.detach()
+
+    return best_adv.detach()
+
+
+def deepfool_attack_pytorch(model, x, y, max_iter=50, overshoot=0.02, device=None):
+    """Lightweight DeepFool attack (PyTorch, no ART dependency).
+
+    Iteratively projects each sample to the nearest decision boundary using
+    a linear approximation of the model.
+    """
+    if device is None:
+        device = next(model.parameters()).device
+    model.eval()
+
+    x = x.to(device).detach()
+    y_np = y.detach().cpu().numpy() if isinstance(y, torch.Tensor) else np.asarray(y)
+    n_classes = model(x[:1]).shape[1]
+
+    x_adv = x.clone().detach()
+    for i in range(x.shape[0]):
+        x_i = x[i:i+1].clone().detach().requires_grad_(True)
+        for _ in range(max_iter):
+            logits = model(x_i)
+            f_orig = logits[0, int(y_np[i])]
+            grads = []
+            f_vals = []
+            for k in range(n_classes):
+                if k == int(y_np[i]):
+                    continue
+                model.zero_grad()
+                if x_i.grad is not None:
+                    x_i.grad.zero_()
+                diff = logits[0, k] - f_orig
+                diff.backward(retain_graph=True)
+                grads.append(x_i.grad.detach().clone())
+                f_vals.append(diff.detach().item())
+            grads = torch.cat(grads, dim=0)  # (n_classes-1, dim)
+            f_arr = np.array(f_vals)
+            grad_norms = grads.flatten(1).norm(dim=1).cpu().numpy() + 1e-12
+            ratios = np.abs(f_arr) / grad_norms
+            l = int(np.argmin(ratios))
+            r_i = (abs(f_arr[l]) + 1e-4) / (grad_norms[l] ** 2) * grads[l]
+            x_i = (x_i.detach() + (1 + overshoot) * r_i.unsqueeze(0)).requires_grad_(True)
+            with torch.no_grad():
+                if int(model(x_i).argmax(dim=1).item()) != int(y_np[i]):
+                    break
+        x_adv[i] = x_i.detach().squeeze(0)
+    return x_adv.detach()
 
 
 def generate_mixed_adversarial_dataset(model, x, y, config):
