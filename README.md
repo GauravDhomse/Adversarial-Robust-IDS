@@ -1,29 +1,5 @@
-<<<<<<< HEAD
-# Dual-Tier Intrusion Detection System
 
-BTech Final Year Project
 
-## Description
-A hybrid intrusion detection system combining signature-based and machine learning-based detection.
-
-## Features
-- Tier 1: Signature-based detection
-- Tier 2: ML-based anomaly detection
-- Real-time monitoring dashboard
-- Alert management system
-
-## Tech Stack
-- Python 3.8+
-- Scikit-learn
-- Flask
-- PostgreSQL
-
-## Project Status
-Week 1: Foundation & Literature Review (In Progress)
-
-## Author
-Onkar Bhagwat
-=======
 # Adversarially Robust Intrusion Detection System
 
 A three-tier network intrusion detection system (IDS) that combines signature-based detection, machine learning classification, and adversarial robustness defenses. Built with TensorFlow, PyTorch, and Streamlit.
@@ -253,4 +229,3 @@ See `requirements.txt` for exact version constraints.
 ## License
 
 This project is licensed under the MIT License.
->>>>>>> 6a43f67 (Initial commit: Adversarially Robust IDS - Complete Implementation)
